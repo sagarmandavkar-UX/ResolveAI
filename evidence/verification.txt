@@ -1,0 +1,6 @@
+Local Python 3.12
+python -m pytest -q                     12 passed
+python -m resolveai.evaluate            9/9 expected sources or escalations
+The SDK round trip used a mock HTTP transport. No live model calls were made.
+Claude Code Skills and Docker execution remain unverified locally.
+See GitHub Actions for CI results by commit.

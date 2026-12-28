@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>ResolveAI</title
+  ><style>
+    body {
+      font: 16px system-ui;
+      background: #f4f6fa;
+      color: #172338;
+      margin: 0;
+    }
+    main {
+      max-width: 800px;
+      margin: 48px auto;
+      padding: 24px;
+    }
+    section {
+      background: white;
+      border: 1px solid #dbe2ed;
+      border-radius: 16px;
+      padding: 24px;
+      margin: 16px 0;
+    }
+    h1 {
+      font-size: 36px;
+      margin: 0;
+    }
+    textarea {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 110px;
+      padding: 12px;
+      border: 1px solid #a9b6c8;
+      border-radius: 8px;
+      font: inherit;
+    }
+    button {
+      background: #183f79;
+      color: white;
+      border: 0;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font: inherit;
+      cursor: pointer;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font: inherit;
+    }
+    small {
+      color: #52647b;
+    }
+    a {
+      color: #183f79;
+    }
+  </style>
+  <main>
+    <h1>ResolveAI</h1>
+    <p>Technical support and integration assistant</p>
+    <section>
+      <label for="q">Describe your integration issue</label
+      ><textarea
+        id="q"
+        maxlength="3000"
+        placeholder="My API returns HTTP 429. What should I do?"
+      ></textarea>
+      <p>
+        <label
+          ><input type="checkbox" id="live" /> Use live Claude API (may incur
+          charges)</label
+        >
+      </p>
+      <button id="go">Investigate</button>
+      <p>
+        <small
+          >Offline mode uses a local runbook, not an LLM. Do not submit secrets
+          or private data.</small
+        >
+      </p>
+    </section>
+    <section aria-live="polite">
+      <h2 id="status">Resolution</h2>
+      <pre id="answer">Enter a question to begin.</pre>
+      <div id="sources"></div>
+      <p id="metrics"></p>
+    </section>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    $("go").onclick = async () => {
+      const q = $("q").value.trim();
+      if (!q) {
+        $("q").focus();
+        return;
+      }
+      $("go").disabled = true;
+      $("status").textContent = "Investigating";
+      $("sources").replaceChildren();
+      $("metrics").textContent = "";
+      try {
+        const r = await fetch("/resolve", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: q, live: $("live").checked }),
+        });
+        const d = await r.json();
+        if (!r.ok)
+          throw Error(
+            typeof d.detail === "string" ? d.detail : "Request failed",
+          );
+        $("status").textContent = d.escalate
+          ? "Human review needed"
+          : "Suggested resolution";
+        $("answer").textContent = d.answer;
+        for (const id of d.citations) {
+          const a = document.createElement("a");
+          a.href = "/docs-source/" + encodeURIComponent(id);
+          a.textContent = id;
+          a.target = "_blank";
+          a.rel = "noopener";
+          $("sources").append(a, document.createTextNode("  "));
+        }
+        $("metrics").textContent =
+          `Mode: ${d.mode} | Tools: ${d.tools.length} | Tokens: ${d.input_tokens + d.output_tokens} | Latency: ${d.latency_ms === null ? "not measured" : d.latency_ms + " ms"}`;
+      } catch (e) {
+        $("status").textContent = "Error";
+        $("answer").textContent = e.message;
+      } finally {
+        $("go").disabled = false;
+      }
+    };
+  </script>
+</html>

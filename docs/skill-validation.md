@@ -1,0 +1,2 @@
+# Skill validation checklist (not yet executed)
+Invoke `/api-troubleshooter` with a synthetic 429 error; expect bounded backoff and no secret requests. Invoke `/llm-evaluator` with two sample outputs and a known answer; expect explicit scoring and uncertainty. Invoke `/architecture-reviewer` with the architecture document; expect identified limitations and prioritized fixes. Record actual outputs and review them before claiming Skill execution.

@@ -1,0 +1,144 @@
+[
+  {
+    "question": "HTTP 401 authentication error",
+    "expected_source": "auth",
+    "source_or_escalation_match": true,
+    "answer": "HTTP 401: check the API key is present, valid, and sent using the SDK. Never paste secrets into tickets. Rotate exposed keys.",
+    "citations": [
+      "auth"
+    ],
+    "escalate": false,
+    "reason": "local_lookup",
+    "tools": [],
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_ms": null,
+    "mode": "offline_demo"
+  },
+  {
+    "question": "HTTP 429 rate limit",
+    "expected_source": "rate",
+    "source_or_escalation_match": true,
+    "answer": "HTTP 429: respect Retry-After when present; use bounded exponential backoff with jitter. Reduce concurrency and request size.",
+    "citations": [
+      "rate"
+    ],
+    "escalate": false,
+    "reason": "local_lookup",
+    "tools": [],
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_ms": null,
+    "mode": "offline_demo"
+  },
+  {
+    "question": "HTTP 529 overload",
+    "expected_source": "overload",
+    "source_or_escalation_match": true,
+    "answer": "HTTP 529 or 503: retry transient failures with bounded backoff; escalate persistent outages. Avoid infinite retries.",
+    "citations": [
+      "overload"
+    ],
+    "escalate": false,
+    "reason": "local_lookup",
+    "tools": [],
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_ms": null,
+    "mode": "offline_demo"
+  },
+  {
+    "question": "HTTP 400 invalid schema",
+    "expected_source": "schema",
+    "source_or_escalation_match": true,
+    "answer": "HTTP 400: inspect request schema, model identifier, token limits and tool input types. Do not retry unchanged invalid requests.",
+    "citations": [
+      "schema"
+    ],
+    "escalate": false,
+    "reason": "local_lookup",
+    "tools": [],
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_ms": null,
+    "mode": "offline_demo"
+  },
+  {
+    "question": "HTTP 408 timeout",
+    "expected_source": "timeout",
+    "source_or_escalation_match": true,
+    "answer": "Use explicit timeouts, bounded retries and cancellation. Escalate repeated failures and record request identifiers without secrets.",
+    "citations": [
+      "timeout"
+    ],
+    "escalate": false,
+    "reason": "local_lookup",
+    "tools": [],
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_ms": null,
+    "mode": "offline_demo"
+  },
+  {
+    "question": "How do tool calling tool_result blocks work?",
+    "expected_source": "tools",
+    "source_or_escalation_match": true,
+    "answer": "Append the assistant tool_use blocks, execute allowlisted tools, and return tool_result blocks with matching tool_use_id values. Bound the number of turns.",
+    "citations": [
+      "tools"
+    ],
+    "escalate": false,
+    "reason": "local_lookup",
+    "tools": [],
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_ms": null,
+    "mode": "offline_demo"
+  },
+  {
+    "question": "How do I measure evaluation accuracy?",
+    "expected_source": "evaluation",
+    "source_or_escalation_match": true,
+    "answer": "Use held-out cases with known answers; track task success, citation correctness, escalation, latency and token usage. Separate mocked tests from live results.",
+    "citations": [
+      "evaluation"
+    ],
+    "escalate": false,
+    "reason": "local_lookup",
+    "tools": [],
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_ms": null,
+    "mode": "offline_demo"
+  },
+  {
+    "question": "How do I redact credentials for privacy?",
+    "expected_source": "privacy",
+    "source_or_escalation_match": true,
+    "answer": "Minimize submitted data. Redact credentials and personal information. Use approved data sources and retention settings.",
+    "citations": [
+      "privacy"
+    ],
+    "escalate": false,
+    "reason": "local_lookup",
+    "tools": [],
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_ms": null,
+    "mode": "offline_demo"
+  },
+  {
+    "question": "zxqv unknown issue",
+    "expected_source": null,
+    "source_or_escalation_match": true,
+    "answer": "No matching runbook entry. Escalate to a human.",
+    "citations": [],
+    "escalate": true,
+    "reason": "local_lookup",
+    "tools": [],
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_ms": null,
+    "mode": "offline_demo"
+  }
+]

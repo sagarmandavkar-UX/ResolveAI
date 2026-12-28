@@ -1,0 +1,4 @@
+# Architecture
+Browser -> FastAPI -> provider adapter -> Claude Messages API -> allowlisted tools -> citation validation -> resolution or escalation.
+
+The offline path bypasses the provider and performs local lookup. The live path uses at most six model turns, 900 output tokens per turn, SDK retries and per-request timeout. No shell, network retrieval, database writes or external ticket creation are available to tools. The local knowledge base is a small curated runbook, not a complete vendor documentation index. Citation validation checks retrieved IDs only. The redaction regex is best effort and cannot guarantee removal of sensitive information. Do not submit sensitive data. Production work remains: authentication, quotas, concurrency controls, stronger privacy controls, semantic evaluation, observability, persistence and ticket integration.
